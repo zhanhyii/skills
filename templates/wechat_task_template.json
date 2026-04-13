@@ -1,0 +1,69 @@
+{
+  "tasks": {
+    "公众号历史文章": {
+      "description": "抓取指定公众号的历史文章列表",
+      "task_template": "在微信中搜索公众号'{account_name}'，进入其主页，获取最近{count}篇文章的标题、发布日期、URL和摘要，以JSON格式返回",
+      "example": {
+        "account_name": "机器之心",
+        "count": 10
+      }
+    },
+    "单篇文章全文": {
+      "description": "根据URL抓取单篇文章的完整内容",
+      "task_template": "访问微信公众号文章URL: {article_url}，提取文章的标题、作者、发布日期、正文内容和封面图，以JSON格式返回",
+      "example": {
+        "article_url": "https://mp.weixin.qq.com/s/xxxxx"
+      }
+    },
+    "关键词搜索": {
+      "description": "在微信搜一搜中搜索关键词并获取相关文章",
+      "task_template": "在微信搜一搜中搜索'{keyword}'，获取前{count}篇相关文章的标题、公众号名称、发布日期和URL，以JSON格式返回",
+      "example": {
+        "keyword": "大模型应用",
+        "count": 10
+      }
+    },
+    "批量抓取全文": {
+      "description": "先获取文章列表，再批量抓取每篇全文",
+      "task_template": "第一步：搜索公众号'{account_name}'，获取最近{count}篇文章的标题和URL列表。第二步：依次访问每篇文章的URL，提取正文内容。最终合并所有结果以JSON格式返回",
+      "example": {
+        "account_name": "量子位",
+        "count": 5
+      }
+    }
+  },
+  "common_accounts": [
+    "机器之心",
+    "量子位",
+    "新智元",
+    "36氪",
+    "虎嗅",
+    "晚点LatePost",
+    "深响",
+    "智能涌现",
+    "AI科技评论",
+    "Datawhale"
+  ],
+  "output_format": {
+    "type": "object",
+    "properties": {
+      "articles": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": {"type": "string"},
+            "author": {"type": "string"},
+            "publish_date": {"type": "string"},
+            "url": {"type": "string"},
+            "cover_image": {"type": "string"},
+            "summary": {"type": "string"},
+            "content": {"type": "string"}
+          },
+          "required": ["title", "url"]
+        }
+      }
+    },
+    "required": ["articles"]
+  }
+}
